@@ -1,0 +1,22 @@
+CREATE PROCEDURE SPU_Alterar_Serie_POS
+AS
+BEGIN
+	SET NOCOUNT ON;
+ 
+	DECLARE @ano int;
+ 
+	select @ano=YEAR(getdate())
+ 
+	update CaixaPostos set
+		SerieAberturaCaixa=@ano,
+		SerieDocDevCC=@ano,
+		SerieDocDevPagar=@ano,
+		SerieDocVenda=@ano,
+		SerieEntradaCaixa=@ano,
+		SerieFechoCaixa=@ano,
+		SerieSaidaCaixa=@ano
+		where 
+		SerieDocVenda=@ano-1;
+	select top(1) * from clientes;
+END
+GO

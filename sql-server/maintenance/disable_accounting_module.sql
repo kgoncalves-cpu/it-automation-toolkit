@@ -1,0 +1,1 @@
+update CnfDocLigCBL set LigaContab='0'

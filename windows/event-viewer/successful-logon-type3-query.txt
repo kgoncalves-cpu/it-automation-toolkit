@@ -1,0 +1,8 @@
+<QueryList>
+  <Query Id="0" Path="Security">
+    <Select Path="Security">
+      *[System[(band(Keywords,9007199254740992))] and 
+       EventData[Data[@Name='LogonType']='3']]
+    </Select>
+  </Query>
+</QueryList>

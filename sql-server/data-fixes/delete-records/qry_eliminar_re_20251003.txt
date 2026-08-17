@@ -1,0 +1,44 @@
+select id, IdCabecTesouraria, IdMovimentosBancos, IdDocOriginal from LinhasTesouraria where IdCabecTesouraria='FB6A65A7-A04C-11F0-8EC3-02000072C000'
+--FB6A65A8-A04C-11F0-8EC3-02000072C000	FB6A65A7-A04C-11F0-8EC3-02000072C000	FB6A65A9-A04C-11F0-8EC3-02000072C000	E61F9A24-A04C-11F0-8EC3-02000072C000
+
+--delete from LinhasTesouraria where IdCabecTesouraria='FB6A65A7-A04C-11F0-8EC3-02000072C000'
+
+select id, obsv, FilialOriginal, SerieOriginal, TipoDocOriginal, NumDocOriginal from MovimentosBancos where id='FB6A65A9-A04C-11F0-8EC3-02000072C000'
+--FB6A65A9-A04C-11F0-8EC3-02000072C000	Doc. de Conta Corrente RE 2025/109	000	2025	RE	109
+
+--delete from MovimentosBancos where id='FB6A65A9-A04C-11F0-8EC3-02000072C000'
+
+select id, Filial, TipoDoc, Serie, NumDoc, Observacoes from CabecTesouraria where IdDocOriginal='E61F9A24-A04C-11F0-8EC3-02000072C000'
+--FB6A65A7-A04C-11F0-8EC3-02000072C000	000	MOV	2025	242	Doc. de Conta Corrente RE 2025/109
+
+--delete from CabecTesouraria  where IdDocOriginal='E61F9A24-A04C-11F0-8EC3-02000072C000'
+
+select IdCabLiq, FilialOrig, TipoDocOrig, NumDocOrig, SerieOrig, IdHistorico from linhasliq where IdCabLiq='E61F9A24-A04C-11F0-8EC3-02000072C000'
+--E61F9A24-A04C-11F0-8EC3-02000072C000	000	AVICS	91	2025	B34D805F-7118-11F0-8EBD-545049000031
+--E61F9A24-A04C-11F0-8EC3-02000072C000	000	FA	158	2025	3FF7AE4F-87C8-11F0-8EC2-02000072C000
+
+--delete from linhasliq where IdCabLiq='E61F9A24-A04C-11F0-8EC3-02000072C000'
+
+select * from CabLiqExtended where IdCabLiq='E61F9A24-A04C-11F0-8EC3-02000072C000'
+--E61F9A24-A04C-11F0-8EC3-02000072C000	NULL	0x00000000002789E4	0	NULL	NULL	NULL
+
+--delete from CabLiqExtended where IdCabLiq='E61F9A24-A04C-11F0-8EC3-02000072C000'
+
+select id, Filial, TipoDoc, NumDoc, Serie,* from CabLiq where TipoDoc = 'RE' and Serie='2025' and NumDoc='109' 
+--E61F9A24-A04C-11F0-8EC3-02000072C000	000	RE	109	2025	C	BCL	2025-09-29 00:00:00.000	78908
+
+--delete from CabLiq where id='E61F9A24-A04C-11F0-8EC3-02000072C000'
+
+select id,IdDoc, filial, TipoDoc, Serie, NumDoc, IdCabecMovCbl, NumDiario from Historico where IdDoc='E61F9A24-A04C-11F0-8EC3-02000072C000'
+--FB6A65A3-A04C-11F0-8EC3-02000072C000	E61F9A24-A04C-11F0-8EC3-02000072C000	000	RE	2025	109	FB6A65A6-A04C-11F0-8EC3-02000072C000	90012
+
+--delete from Historico where IdDoc='FB6A65A3-A04C-11F0-8EC3-02000072C000'
+
+select * from LigacaoMaquinasFiscais where IdCabecOrig='E61F9A24-A04C-11F0-8EC3-02000072C000'
+--E61F9A24-A04C-11F0-8EC3-02000072C000	M	109	4A8AA4B4-D50B-11EF-8EAE-545049000031	0	O documento original não foi assinado.	0x00000000002789FD	NULL	NULL
+
+--delete from LigacaoMaquinasFiscais where IdCabecOrig='E61F9A24-A04C-11F0-8EC3-02000072C000'
+
+
+
+
